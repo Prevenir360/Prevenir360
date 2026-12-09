@@ -1,16 +1,13 @@
-## Hi there 👋
+# Prevenir 360
 
-<!--
-**Prevenir360/Prevenir360** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Programa de asistencia preventiva en seguridad no armada en todos los entornos.
 
-Here are some ideas to get you started:
+## Enfoque
+Promovemos la cultura preventiva, la atención y el autocuidado personal desde las primeras etapas de la vida, sin caer en el miedo ni la paranoia.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Entornos
+* Hogar
+* Colegio
+* Vía pública
+* Trabajo
+* Entornos digitales
