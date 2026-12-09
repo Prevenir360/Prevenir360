@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevenir 360 - Diagnóstico Preventivo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f7f6; color: #1f2933; line-height: 1.5; }
+    .wrap { max-width: 720px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 8px; color: #0f4c5c; font-size: 1.6rem; }
+    .sub { margin: 0 0 18px; color: #4b5563; }
+    .item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; }
+    button { background: #0f766e; color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 8px; }
+    button:hover { background: #115e59; }
+    .res { display: none; margin-top: 18px; padding: 16px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Prevenir 360</h1>
+    <p class="sub">Programa de asistencia preventiva en seguridad no armada en todos los entornos. Marca lo que aplicas hoy para ver tu diagnóstico inicial.</p>
+
+    <form id="diagForm">
+      <label class="item"><input type="checkbox" value="Hogar" data-pts="20" /> <span><strong>Hogar:</strong> Rutinas de orden, revisión de riesgos cotidianos y autocuidado familiar.</span></label>
+      <label class="item"><input type="checkbox" value="Colegio" data-pts="20" /> <span><strong>Colegio:</strong> Atención temprana, convivencia sana y prevención sin miedo.</span></label>
+      <label class="item"><input type="checkbox" value="Vía pública" data-pts="20" /> <span><strong>Vía pública:</strong> Observación del entorno, desplazamientos atentos y prevención de incidentes.</span></label>
+      <label class="item"><input type="checkbox" value="Trabajo" data-pts="20" /> <span><strong>Trabajo:</strong> Buenas prácticas operativas, orden y cultura preventiva diaria.</span></label>
+      <label class="item"><input type="checkbox" value="Entornos digitales" data-pts="20" /> <span><strong>Entornos digitales:</strong> Cuidado de datos, verificación de enlaces y atención al navegar.</span></label>
+      <button type="submit">Sacar diagnóstico</button>
+    </form>
+
+    <div id="resultado" class="res"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("diagForm");
+    const res = document.getElementById("resultado");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const checked = [...form.querySelectorAll("input:checked")];
+      const score = checked.reduce((acc, el) => acc + Number(el.dataset.pts), 0);
+      const active = checked.map((el) => el.value);
+      const all = ["Hogar", "Colegio", "Vía pública", "Trabajo", "Entornos digitales"];
+      const pending = all.filter((env) => !active.includes(env));
+
+      let nivel = "Base inicial";
+      if (score >= 80) nivel = "Cultura preventiva sólida";
+      else if (score >= 40) nivel = "En desarrollo activo";
+
+      res.style.display = "block";
+      res.innerHTML = `
+        <strong>Puntaje preventivo: ${score}/100 (${nivel})</strong>
+        <p><strong>Entornos ya trabajados:</strong> ${active.length ? active.join(", ") : "Ninguno marcado aún"}.</p>
+        <p><strong>Prioridad sugerida (enfoque no armado):</strong> ${pending.length ? pending.join(", ") : "Mantener revisión periódica y autocuidado en todos los entornos"}.</p>
+      `;
+    });
+  </script>
+</body>
+</html>
