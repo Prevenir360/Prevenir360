@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,54 +5,360 @@ HTML
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prevenir 360 - Diagnóstico Preventivo</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f7f6; color: #1f2933; line-height: 1.5; }
-    .wrap { max-width: 720px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    h1 { margin: 0 0 8px; color: #0f4c5c; font-size: 1.6rem; }
-    .sub { margin: 0 0 18px; color: #4b5563; }
-    .item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; }
-    button { background: #0f766e; color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 8px; }
-    button:hover { background: #115e59; }
-    .res { display: none; margin-top: 18px; padding: 16px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 24px;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 8px 0; color: #0f172a; font-size: 1.8rem; }
+    .sub { margin: 0 0 20px 0; color: var(--muted); font-size: 0.98rem; }
+    .entorno-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .entorno-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .entorno-header input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .entorno-title { font-weight: bold; color: #0f172a; }
+    .entorno-desc { display: block; font-size: 0.92rem; color: var(--muted); }
+    .preguntas-panel {
+      display: none;
+      padding: 12px 16px 16px 38px;
+      background: var(--accent-soft);
+      border-top: 1px solid #dbeafe;
+    }
+    .preguntas-panel.visible { display: block; }
+    .pregunta-item { margin-bottom: 12px; }
+    .pregunta-item label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: bold;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .pregunta-item select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    .btn-diagnostico {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #064e3b;
+    }
+    .resultado-titulo { font-weight: bold; font-size: 1.05rem; margin-bottom: 6px; }
+    .detalle-entornos { margin-top: 10px; padding-left: 18px; font-size: 0.94rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Prevenir 360</h1>
-    <p class="sub">Programa de asistencia preventiva en seguridad no armada en todos los entornos. Marca lo que aplicas hoy para ver tu diagnóstico inicial.</p>
+    <p class="sub">
+      Programa de asistencia preventiva en seguridad no armada en todos los entornos. Marca los entornos que aplican hoy para desplegar sus preguntas y obtener tu diagnóstico preventivo.
+    </p>
+    <form id="diagnosticoForm">
+      <div class="entorno-box">
+        <label class="entorno-header">
+          <input type="checkbox" class="entorno-check" data-entorno="hogar" />
+          <span>
+            <span class="entorno-title">Hogar</span>
+            <span class="entorno-desc">Rutinas de orden, revisión de riesgos cotidianos y autocuidado familiar.</span>
+          </span>
+        </label>
+        <div class="preguntas-panel" id="panel-hogar">
+          <div class="pregunta-item">
+            <label for="hogar-q1">1. ¿Revisan periódicamente en casa conexiones eléctricas, estufas, gas y accesos antes de dormir o salir?</label>
+            <select id="hogar-q1" data-entorno="hogar">
+              <option value="0">Casi nunca o no tenemos rutina</option>
+              <option value="5">A veces, cuando surge algo</option>
+              <option value="10">Sí, con hábito constante y tranquilo</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="hogar-q2">2. ¿Mantienen el orden en pasillos, escaleras, objetos cortantes y productos de limpieza?</label>
+            <select id="hogar-q2" data-entorno="hogar">
+              <option value="0">Con frecuencia quedan objetos fuera de lugar</option>
+              <option value="5">En ocasiones se descuida</option>
+              <option value="10">Sí, cuidamos el orden en los espacios comunes</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="hogar-q3">3. ¿Conversan en familia sobre normas básicas de autocuidado y números útiles sin generar temor?</label>
+            <select id="hogar-q3" data-entorno="hogar">
+              <option value="0">No lo hemos conversado</option>
+              <option value="5">Solo de manera ocasional</option>
+              <option value="10">Sí, de forma natural y constructiva</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-    <form id="diagForm">
-      <label class="item"><input type="checkbox" value="Hogar" data-pts="20" /> <span><strong>Hogar:</strong> Rutinas de orden, revisión de riesgos cotidianos y autocuidado familiar.</span></label>
-      <label class="item"><input type="checkbox" value="Colegio" data-pts="20" /> <span><strong>Colegio:</strong> Atención temprana, convivencia sana y prevención sin miedo.</span></label>
-      <label class="item"><input type="checkbox" value="Vía pública" data-pts="20" /> <span><strong>Vía pública:</strong> Observación del entorno, desplazamientos atentos y prevención de incidentes.</span></label>
-      <label class="item"><input type="checkbox" value="Trabajo" data-pts="20" /> <span><strong>Trabajo:</strong> Buenas prácticas operativas, orden y cultura preventiva diaria.</span></label>
-      <label class="item"><input type="checkbox" value="Entornos digitales" data-pts="20" /> <span><strong>Entornos digitales:</strong> Cuidado de datos, verificación de enlaces y atención al navegar.</span></label>
-      <button type="submit">Sacar diagnóstico</button>
+      <div class="entorno-box">
+        <label class="entorno-header">
+          <input type="checkbox" class="entorno-check" data-entorno="colegio" />
+          <span>
+            <span class="entorno-title">Colegio</span>
+            <span class="entorno-desc">Atención temprana, convivencia sana y prevención sin miedo.</span>
+          </span>
+        </label>
+        <div class="preguntas-panel" id="panel-colegio">
+          <div class="pregunta-item">
+            <label for="colegio-q1">1. ¿Se promueve el diálogo respetuoso, la escucha atenta y la resolución pacífica en el colegio?</label>
+            <select id="colegio-q1" data-entorno="colegio">
+              <option value="0">Poco o solo cuando hay conflicto</option>
+              <option value="5">En proceso o parcialmente</option>
+              <option value="10">Sí, de manera preventiva y cercana</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="colegio-q2">2. ¿Hay claridad sobre a quién acudir con confianza ante maltrato, acoso o malestar cotidiano?</label>
+            <select id="colegio-q2" data-entorno="colegio">
+              <option value="0">No está claro</option>
+              <option value="5">Parcialmente claro</option>
+              <option value="10">Sí, todos conocen los canales de apoyo</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="colegio-q3">3. ¿Se practican hábitos preventivos en entradas, salidas y desplazamientos escolares sin miedo?</label>
+            <select id="colegio-q3" data-entorno="colegio">
+              <option value="0">No se trabaja este aspecto</option>
+              <option value="5">A veces se recuerda</option>
+              <option value="10">Sí, con rutinas claras y serenas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="entorno-box">
+        <label class="entorno-header">
+          <input type="checkbox" class="entorno-check" data-entorno="via-publica" />
+          <span>
+            <span class="entorno-title">Vía pública</span>
+            <span class="entorno-desc">Observación del entorno, desplazamientos atentos y prevención de incidentes.</span>
+          </span>
+        </label>
+        <div class="preguntas-panel" id="panel-via-publica">
+          <div class="pregunta-item">
+            <label for="via-publica-q1">1. ¿Al caminar evitas distracciones prolongadas (como mirar el celular o audífonos altos) en zonas transitadas?</label>
+            <select id="via-publica-q1" data-entorno="via-publica">
+              <option value="0">Con frecuencia me distraigo</option>
+              <option value="5">A veces mantengo atención plena</option>
+              <option value="10">Sí, procuro estar atento al entorno</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="via-publica-q2">2. ¿Planificas rutas, horarios y puntos de referencia conocidos antes de desplazarte?</label>
+            <select id="via-publica-q2" data-entorno="via-publica">
+              <option value="0">Casi nunca lo planifico</option>
+              <option value="5">En salidas importantes</option>
+              <option value="10">Sí, habitualmente reviso mi ruta</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="via-publica-q3">3. ¿Respetas normas viales, cruces peatonales y señales para reducir riesgos de tránsito o caídas?</label>
+            <select id="via-publica-q3" data-entorno="via-publica">
+              <option value="0">Con frecuencia hay descuidos</option>
+              <option value="5">Casi siempre</option>
+              <option value="10">Sí, de forma constante</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="entorno-box">
+        <label class="entorno-header">
+          <input type="checkbox" class="entorno-check" data-entorno="trabajo" />
+          <span>
+            <span class="entorno-title">Trabajo</span>
+            <span class="entorno-desc">Buenas prácticas operativas, orden y cultura preventiva diaria.</span>
+          </span>
+        </label>
+        <div class="preguntas-panel" id="panel-trabajo">
+          <div class="pregunta-item">
+            <label for="trabajo-q1">1. ¿Mantienes ordenado y libre de obstáculos tu puesto o área de trabajo durante la jornada?</label>
+            <select id="trabajo-q1" data-entorno="trabajo">
+              <option value="0">Poco orden en la jornada</option>
+              <option value="5">Orden intermitente</option>
+              <option value="10">Sí, mantengo el área organizada</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="trabajo-q2">2. ¿Aplicas pausas activas, posturas adecuadas y medidas preventivas según tus tareas?</label>
+            <select id="trabajo-q2" data-entorno="trabajo">
+              <option value="0">No suelo aplicarlas</option>
+              <option value="5">A veces las realizo</option>
+              <option value="10">Sí, cuido mi bienestar laboral</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="trabajo-q3">3. ¿Reportas a tiempo condiciones inseguras, fallas o novedades antes de que sean incidentes?</label>
+            <select id="trabajo-q3" data-entorno="trabajo">
+              <option value="0">No acostumbro reportarlas</option>
+              <option value="5">Solo si son evidentes</option>
+              <option value="10">Sí, de manera oportuna</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="entorno-box">
+        <label class="entorno-header">
+          <input type="checkbox" class="entorno-check" data-entorno="digitales" />
+          <span>
+            <span class="entorno-title">Entornos digitales</span>
+            <span class="entorno-desc">Cuidado de datos, verificación de enlaces y atención al navegar.</span>
+          </span>
+        </label>
+        <div class="preguntas-panel" id="panel-digitales">
+          <div class="pregunta-item">
+            <label for="digitales-q1">1. ¿Verificas el remitente y el enlace antes de abrir mensajes, ofertas o solicitudes en redes o chat?</label>
+            <select id="digitales-q1" data-entorno="digitales">
+              <option value="0">Casi nunca lo verifico</option>
+              <option value="5">A veces lo reviso</option>
+              <option value="10">Sí, siempre reviso antes de dar clic</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="digitales-q2">2. ¿Cuidas qué información personal, ubicación o datos sensibles compartes en perfiles o plataformas?</label>
+            <select id="digitales-q2" data-entorno="digitales">
+              <option value="0">Comparto sin mayor filtro</option>
+              <option value="5">Tengo cuidado moderado</option>
+              <option value="10">Sí, protejo mi información personal</option>
+            </select>
+          </div>
+          <div class="pregunta-item">
+            <label for="digitales-q3">3. ¿Usas contraseñas seguras o verificación adicional en cuentas importantes como correo, banca o redes?</label>
+            <select id="digitales-q3" data-entorno="digitales">
+              <option value="0">No o uso la misma clave</option>
+              <option value="5">En algunas cuentas</option>
+              <option value="10">Sí, en mis cuentas principales</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-diagnostico">Sacar diagnóstico</button>
     </form>
 
-    <div id="resultado" class="res"></div>
+    <div class="resultado" id="resultado">
+      <div class="resultado-titulo" id="puntajeTexto">Puntaje preventivo: 0/100 (Base inicial)</div>
+      <div id="entornosTexto">Entornos ya trabajados: Ninguno marcado aún.</div>
+      <ul class="detalle-entornos" id="detalleEntornos"></ul>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById("diagForm");
-    const res = document.getElementById("resultado");
-    form.addEventListener("submit", function (e) {
+    const nombresEntornos = {
+      "hogar": "Hogar",
+      "colegio": "Colegio",
+      "via-publica": "Vía pública",
+      "trabajo": "Trabajo",
+      "digitales": "Entornos digitales"
+    };
+    const recomendaciones = {
+      "hogar": "Mantén rutinas simples de orden, revisión cotidiana y diálogo familiar sereno.",
+      "colegio": "Refuerza la escucha activa, los acuerdos de convivencia y la confianza para pedir apoyo.",
+      "via-publica": "Sostén la observación tranquila del entorno, la planificación de rutas y el respeto vial.",
+      "trabajo": "Conserva el orden del espacio, las pausas saludables y el reporte preventivo oportuno.",
+      "digitales": "Verifica enlaces y remitentes, cuida tus datos personales y activa doble verificación."
+    };
+
+    document.querySelectorAll(".entorno-check").forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        const panel = document.getElementById("panel-" + checkbox.dataset.entorno);
+        if (panel) panel.classList.toggle("visible", checkbox.checked);
+      });
+    });
+
+    document.getElementById("diagnosticoForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const checked = [...form.querySelectorAll("input:checked")];
-      const score = checked.reduce((acc, el) => acc + Number(el.dataset.pts), 0);
-      const active = checked.map((el) => el.value);
-      const all = ["Hogar", "Colegio", "Vía pública", "Trabajo", "Entornos digitales"];
-      const pending = all.filter((env) => !active.includes(env));
+      const marcados = Array.from(document.querySelectorAll(".entorno-check:checked")).map((cb) => cb.dataset.entorno);
+      const puntajeTexto = document.getElementById("puntajeTexto");
+      const entornosTexto = document.getElementById("entornosTexto");
+      const detalleLista = document.getElementById("detalleEntornos");
+      detalleLista.innerHTML = "";
 
-      let nivel = "Base inicial";
-      if (score >= 80) nivel = "Cultura preventiva sólida";
-      else if (score >= 40) nivel = "En desarrollo activo";
+      if (marcados.length === 0) {
+        puntajeTexto.textContent = "Puntaje preventivo: 0/100 (Base inicial)";
+        entornosTexto.textContent = "Entornos ya trabajados: Ninguno marcado aún.";
+        return;
+      }
 
-      res.style.display = "block";
-      res.innerHTML = `
-        <strong>Puntaje preventivo: ${score}/100 (${nivel})</strong>
-        <p><strong>Entornos ya trabajados:</strong> ${active.length ? active.join(", ") : "Ninguno marcado aún"}.</p>
-        <p><strong>Prioridad sugerida (enfoque no armado):</strong> ${pending.length ? pending.join(", ") : "Mantener revisión periódica y autocuidado en todos los entornos"}.</p>
-      `;
+      let sumaObtenida = 0;
+      const sumaMaxima = marcados.length * 30;
+      marcados.forEach((entorno) => {
+        let subtotal = 0;
+        document.querySelectorAll(`select[data-entorno="${entorno}"]`).forEach((sel) => {
+          subtotal += Number(sel.value) || 0;
+        });
+        sumaObtenida += subtotal;
+        const li = document.createElement("li");
+        li.textContent = `${nombresEntornos[entorno]} (${subtotal}/30): ${recomendaciones[entorno]}`;
+        detalleLista.appendChild(li);
+      });
+
+      const puntajeNormalizado = Math.round((sumaObtenida / sumaMaxima) * 100);
+      let nivel = "Base preventiva inicial";
+      if (puntajeNormalizado >= 80) nivel = "Hábito preventivo sólido y sereno";
+      else if (puntajeNormalizado >= 50) nivel = "Buena base con oportunidades de mejora";
+
+      puntajeTexto.textContent = `Puntaje preventivo: ${puntajeNormalizado}/100 (${nivel})`;
+      entornosTexto.textContent = `Entornos ya trabajados: ${marcados.map((id) => nombresEntornos[id]).join(", ")}.`;
     });
   </script>
 </body>
